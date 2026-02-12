@@ -1,0 +1,4 @@
+{"timestamp": "2026-01-29T00:43:59.578932+00:00", "duration_seconds": 0.904963, "n_samples": 366, "n_features": 149, "models": ["gp", "hybrid_gp", "hybrid_svm"]}
+{"timestamp": "2026-02-04T11:11:43.025344+00:00", "duration_seconds": 1.516906, "n_samples": 366, "n_features": 149, "models": ["gp", "hybrid_gp", "hybrid_svm"]}
+{"timestamp": "2026-02-04T11:15:05.506235+00:00", "duration_seconds": 3.133314, "n_samples": 366, "n_features": 149, "models": ["gp", "hybrid_gp", "hybrid_svm"]}
+{"timestamp": "2026-02-05T15:29:27.331880+00:00", "duration_seconds": 4.030168, "n_samples": 366, "n_features": 149, "models": ["gp", "hybrid_gp", "hybrid_svm"]}

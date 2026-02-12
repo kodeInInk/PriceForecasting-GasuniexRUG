@@ -1,0 +1,5 @@
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Every day at 09:10: seed data + train if needed (or retrain if you implement "force")
+10 9 * * * python -m deployment.api.bootstrap >> /var/log/cron/cron.log 2>&1

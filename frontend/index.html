@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Electricity Forecast</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <div class="badge">⚡ Forecast Playground</div>
+        <h1>
+          NL electricity price forecasting<br />
+          <span class="soft">GP/Hybrid</span>
+        </h1>
+      </header>
+
+      <section class="card grid">
+        <div>
+          <label>Model</label>
+          <select id="model">
+            <option value="gp">GP</option>
+            <option value="hybrid">Hybrid (GP+SVM)</option>
+          </select>
+        </div>
+
+        <div id="dailyConfigWrap">
+          <label>Daily config (GP/Hybrid)</label>
+          <select id="config">
+            <option value="prod">prod</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button id="btnForecast" class="btn primary">Run forecast</button>
+          <button id="btnHealth" class="btn ghost">Health</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <h2>Output</h2>
+          <span id="status" class="status">idle</span>
+        </div>
+
+        <div class="mini">
+          <div class="pill">!!!! Models must exist in <code>./models</code></div>
+          <div class="pill">We use serialised models: <code>gp.pkl</code>, <code>hybrid_gp.pkl</code>, <code>hybrid_svm.pkl</code></div>
+        </div>
+
+        <pre id="output" class="pre">Click “Run forecast”</pre>
+      </section>
+      <canvas id="chart" width="900" height="280" class="chart"></canvas>
+
+
+      <footer class="foot">
+        <span><code><a href="http://localhost:8090/docs" target="_blank">Swagger</a></code></span>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+
+  </body>
+</html>

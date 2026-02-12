@@ -1,0 +1,45 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gasunie_api
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8090
+      DATA_DIR: /app/data
+      MODEL_DIR: /app/models
+      LOG_DIR: /app/logs
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+  web:
+    image: nginx:alpine
+    container_name: gasunie_web
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro #frontend files
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro #nginx config brecause of different port
+    restart: unless-stopped
+  scheduler:
+    build:
+      context: .
+      dockerfile: deployment/scheduler/Dockerfile
+    container_name: gasunie_scheduler
+    environment:
+      DATA_DIR: /app/data
+      MODEL_DIR: /app/models
+      LOG_DIR: /app/logs
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+    restart: unless-stopped

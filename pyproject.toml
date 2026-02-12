@@ -1,0 +1,40 @@
+[project]
+name = "gasunie-electricity-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "coreforecast>=0.0.16",
+    "gdown>=5.2.0",
+    "holidays",
+    "jupyter>=1.1.1",
+    "ipykernel>=7.1.0",
+    "matplotlib>=3.10.6",
+    "netcdf4>=1.7.3",
+    "numpy>=2.3.3",
+    "pandas>=2.3.3",
+    "pre-commit",
+    "scikit-learn>=1.7.2",
+    "seaborn>=0.13.2",
+    "statsforecast>=2.0.2",
+    "statsmodels>=0.14.5",
+    "torch>=2.8.0",
+    "gpytorch>=1.14.2",
+    "regex>=2025.11.3",
+    "fastapi>=0.115.6",
+    "uvicorn[standard]>=0.34.0",
+    "lxml>=6.0.2",
+]
+
+[dependency-groups]
+lint = [
+    "black",
+    "black[jupyter]>=25.11.0",
+]
+
+test = [
+    "pytest",
+    "pytest-cov",
+]
+

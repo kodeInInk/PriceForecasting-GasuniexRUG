@@ -1,0 +1,1 @@
+{"trained_at": "2026-02-05T22:45:40.253648+00:00", "model_dir": "/Users/sara/Desktop/gasunie-electricity-project/models", "data_from": "2025-02-01T00:00:00", "data_to": "2026-02-02T00:00:00", "metrics": {"R2": -0.03470113311477613, "RMSE": 32.18768617179697}}

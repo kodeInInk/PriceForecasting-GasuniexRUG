@@ -1,0 +1,41 @@
+Metadata-Version: 2.4
+Name: gasunie-electricity-project
+Version: 0.1.0
+Summary: Add your description here
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: coreforecast>=0.0.16
+Requires-Dist: gdown>=5.2.0
+Requires-Dist: holidays
+Requires-Dist: netcdf4>=1.7.3
+Requires-Dist: numpy>=2.3.3
+Requires-Dist: pandas>=2.3.3
+Requires-Dist: scikit-learn>=1.7.2
+Requires-Dist: filelock>=3.12.2
+Requires-Dist: statsforecast>=2.0.2
+Requires-Dist: statsmodels>=0.14.5
+Requires-Dist: torch>=2.8.0
+Requires-Dist: gpytorch>=1.14.2
+Requires-Dist: regex>=2025.11.3
+Requires-Dist: fastapi>=0.115.6
+Requires-Dist: uvicorn[standard]>=0.34.0
+
+# price-forecasting
+
+Collaboration between Gasunie and a team of RUG students to create an algorithm to forecast day-ahead electricity prices in the Netherlands.
+
+
+## Deployment
+From root folder, build container by running:
+```bash
+docker compose up --build
+```
+
+Once the image has been built, it can be respinned via:
+```bash
+docker compose up
+```
+
+### API
+
+Access OpenAPI's swagger by navigating on a browser to [localhost:8090](http://localhost:8090/docs) .

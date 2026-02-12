@@ -1,0 +1,45 @@
+2026-01-13 12:22:51,150 | ERROR | api | startup training failed: No objects to concatenate
+Traceback (most recent call last):
+  File "/app/deployment/api/main.py", line 43, in on_startup
+    train_df = model.train(end_date=end)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/deployment/api/model.py", line 41, in train
+    ds = PriceDataset(start_date=start_date, end_date=end_date, save=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/data/datasets.py", line 340, in __init__
+    self._read_raw_data()
+  File "/app/src/data/datasets.py", line 358, in _read_raw_data
+    entsoe_combined = pd.concat([pd.read_csv(f) for f in entsoe_files])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pandas/core/reshape/concat.py", line 382, in concat
+    op = _Concatenator(
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pandas/core/reshape/concat.py", line 445, in __init__
+    objs, keys = self._clean_keys_and_objs(objs, keys)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pandas/core/reshape/concat.py", line 507, in _clean_keys_and_objs
+    raise ValueError("No objects to concatenate")
+ValueError: No objects to concatenate
+2026-01-13 12:23:27,372 | WARNING | api | input monitoring failed: No objects to concatenate
+2026-01-15 01:29:38,962 | ERROR | api | startup training failed: No objects to concatenate
+Traceback (most recent call last):
+  File "/app/deployment/api/main.py", line 43, in on_startup
+    train_df = model.train(end_date=end)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/deployment/api/model.py", line 41, in train
+    ds = PriceDataset(start_date=start_date, end_date=end_date, save=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/data/datasets.py", line 340, in __init__
+    self._read_raw_data()
+  File "/app/src/data/datasets.py", line 358, in _read_raw_data
+    entsoe_combined = pd.concat([pd.read_csv(f) for f in entsoe_files])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pandas/core/reshape/concat.py", line 382, in concat
+    op = _Concatenator(
+         ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pandas/core/reshape/concat.py", line 445, in __init__
+    objs, keys = self._clean_keys_and_objs(objs, keys)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pandas/core/reshape/concat.py", line 507, in _clean_keys_and_objs
+    raise ValueError("No objects to concatenate")
+ValueError: No objects to concatenate
