@@ -1,0 +1,65 @@
+stages:
+  - verify
+  - lint
+  - test
+
+.default-python:
+  image: python:3.12-slim
+  variables:
+    UV_LINK_MODE: copy
+    UV_PYTHON: python3.12
+  cache:
+    key:
+      files:
+        - pyproject.toml
+        - uv.lock
+    paths:
+      - .venv/
+      - .uv/
+  before_script:
+    - pip install -U pip uv
+
+lint:black:
+  stage: lint
+  extends: .default-python
+  script:
+    - uv sync --group lint
+    - uv run --group lint black --check .
+  only:
+    - merge_requests
+    - branches
+
+test:pytest:
+  stage: test
+  extends: .default-python
+  script:
+    - uv sync --group test
+    - uv run pytest --maxfail=1 --disable-warnings -q --junitxml=pytest.xml --cov=src --cov-report=html
+  artifacts:
+    when: always
+    reports:
+      junit: pytest.xml
+    paths:
+      - pytest.xml
+      - htmlcov/
+  only:
+    - merge_requests
+    - branches
+
+check-merge-target:
+  stage: verify
+  script:
+    - |
+      echo "Checking merge request source and target..."
+      if [ "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" = "main" ] && [ "$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME" != "develop" ]; then
+        echo "❌ Merge into 'main' is only allowed from 'develop'."
+        echo "Source branch: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
+        echo "Target branch: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+        exit 1
+      else
+        echo "✅ Merge target/source combination allowed."
+      fi
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+
